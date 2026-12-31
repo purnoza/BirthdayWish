@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- The tab says this until the counter reaches zero, so nothing is given away -->
+  <title>A little secret for Mehu 🎀</title>
+  <meta name="description" content="A little surprise made with lots of love, just for you.">
+  <meta name="theme-color" content="#f7b5cf">
+  <!-- Asks search engines not to list this page, because it is a personal gift -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23e0337a'/><path d='M50 84C-2 46 18 12 38 18q9 3 12 14q3-11 12-14c20-6 40 28-12 66z' fill='white'/></svg>">
+
+  <!-- GOOGLE FONTS. To change fonts: pick new ones at fonts.google.com, replace
+       this link, then change the three font names at the top of style.css -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Pacifico&family=Playpen+Sans:wght@400;600&display=swap">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- "js" lets the CSS hide later pages until they are opened.
+       "calm" switches animations off if this device asks for less motion. -->
+  <script>
+    document.documentElement.classList.add("js");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("calm");
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the page</a>
+
+  <!-- Confetti is painted on this see-through layer -->
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <!-- Menu: along the top on computers, along the bottom on phones -->
+  <nav id="menu" class="menu" aria-label="Pages" hidden>
+    <button type="button" data-visit="home" aria-current="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 1.8 11.4a1 1 0 0 0 .7 1.7H4.5v7.4a1 1 0 0 0 1 1h4.2v-6h4.6v6h4.2a1 1 0 0 0 1-1v-7.4h2a1 1 0 0 0 .7-1.7z"/></svg><span>Home</span></button>
+    <button type="button" data-visit="message">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4.5h17a1.5 1.5 0 0 1 1 .4L12 12.6 2.5 4.9a1.5 1.5 0 0 1 1-.4zM2 7l6.3 5.1L2 18.3zm20 0v11.3l-6.3-6.2zM9.7 13.2l2.3 1.9 2.3-1.9 6.3 6.2h-17.2z"/></svg><span>Message</span></button>
+    <button type="button" data-visit="memories">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M8.5 4h7l1.5 2.5h3.5A1.5 1.5 0 0 1 22 8v10.5a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5V8a1.5 1.5 0 0 1 1.5-1.5H7zM12 8.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6zm0 2.2a2.6 2.6 0 1 1 0 5.2 2.6 2.6 0 0 1 0-5.2z"/></svg><span>Memories</span></button>
+    <button type="button" data-visit="gifts">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 7.5H2.5V12H11zM13 7.5V12h8.5V7.5zM3.5 13.5V21a1 1 0 0 0 1 1H11v-8.5zM13 13.5V22h6.5a1 1 0 0 0 1-1v-7.5zM12 7C9 7 5.5 6.5 5.5 4 5.5 1 10 1 12 5.2 14 1 18.5 1 18.5 4c0 2.5-3.5 3-6.5 3z"/></svg><span>Gifts</span></button>
+    <button type="button" data-visit="wish">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c1.5 1.8 1.5 3.5 0 4.2-1.5-.7-1.5-2.4 0-4.200zM11 6.800h2V10h5a2.5 2.5 0 0 1 2.5 2.500V15c-1.4 0-1.9 1.3-3.2 1.300S15.5 15 14.2 15 12.8 16.3 12 16.3 10.5 15 9.2 15s-1.7 1.3-3 1.300S4.8 15 3.5 15v-2.500A2.5 2.5 0 0 1 6 10h5zM3.5 17c1 .3 1.5 1.2 2.7 1.200S8 17 9.2 17s1.7 1.2 2.8 1.200S13.5 17 14.6 17s1.6 1.2 2.8 1.200S19.5 17.3 20.5 17v5h-17z"/></svg><span>Wish</span></button>
+  </nav>
+
+  <!-- Always-visible controls -->
+  <button id="motionButton" class="glass motion-button" type="button">Pause motion</button>
+  <button id="musicButton" class="glass music-button" type="button" hidden>
+    <svg class="note" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 2.5v13.3a3.4 3.4 0 1 1-2-3.1V7.3L9.5 9.2v9.3a3.4 3.4 0 1 1-2-3.1V5.2z"/></svg>
+    <span id="musicLabel">Play music</span>
+    <span class="music-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="icon-play" d="M7 4.5v15l12.5-7.5z"/><path class="icon-pause" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></span>
+  </button>
+  <!-- To change the song, replace audio/birthday-music.mp3 -->
+  <audio id="music" src="audio/birthday-music.mp3" loop preload="none"></audio>
+
+  <main id="main">
+
+    <!-- ============ FIRST PAGE: THE LOCKED COUNTER ============
+         Everything else stays closed until this reaches zero.
+         Set the opening day at the top of script.js -->
+    <section id="lock" class="page lock is-open" aria-labelledby="lockTitle">
+      <div class="floor" aria-hidden="true"></div>
+      <div class="sky" aria-hidden="true"></div>
+      <div id="heartLock" class="heart-lock" aria-hidden="true">
+        <img class="lock-ring" src="images/lock-ring.webp" width="360" height="432" alt="">
+        <img src="images/lock-heart.webp" width="360" height="432" alt="">
+      </div>
+      <h1 id="lockTitle" class="heading">Something special is waiting for you, Mehu</h1>
+      <p id="lockWords" class="lead">It opens when the counter reaches zero.</p>
+      <div id="countdownTiles" class="tiles" role="timer" aria-label="Time left">
+        <div class="tile"><b id="days">0</b><span>days</span></div>
+        <div class="tile"><b id="hours">00</b><span>hours</span></div>
+        <div class="tile"><b id="minutes">00</b><span>minutes</span></div>
+        <div class="tile"><b id="seconds">00</b><span>seconds</span></div>
+      </div>
+      <button id="openButton" class="button button-big is-waiting" type="button" aria-disabled="true">Locked for now 🔒</button>
+      <!-- Opens the website early. The pass is at the top of script.js -->
+      <button id="passToggle" class="pass-toggle" type="button">I have a secret pass</button>
+      <form id="passForm" class="pass-form" hidden>
+        <input id="passBox" type="text" aria-label="Secret pass" placeholder="Secret pass" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+        <button type="submit">Unlock</button>
+      </form>
+      <div class="guard">
+        <button id="bunnyButton" class="guard-bunny" type="button" aria-label="Talk to the bunny on guard">
+          <img src="images/bunny.webp" width="380" height="771" alt=""></button>
+        <p id="guardWords" class="guard-words" role="status">I'm guarding this. No peeking!</p>
+      </div>
+    </section>
+
+    <!-- ============ PAGE 1: WELCOME ============ -->
+    <section id="welcome" class="page welcome" aria-labelledby="welcomeTitle">
+      <!-- The birthday room. script.js adds candle glow, fairy lights and
+           your first three photos on the string. -->
+      <div id="scene" class="scene">
+        <img class="scene-picture" src="images/welcome.jpg" width="1672" height="941" fetchpriority="high"
+             alt="A pink birthday room with a two-layer cake and lit candles, balloons that say For Mehu, a smiling toy cat hugging a heart, gifts and roses. A note says: You make life brighter.">
+        <!-- Three hidden surprises in the picture. Their words are in script.js -->
+        <button id="kittyButton" class="secret secret-kitty" type="button" aria-label="Tap the kitty for a little message"><span class="secret-label" aria-hidden="true">Tap me</span></button>
+        <button id="candlesButton" class="secret secret-candles" type="button" aria-label="Make a wish on the candles"><span class="secret-dot" aria-hidden="true"></span></button>
+        <button id="fortuneButton" class="secret secret-gift" type="button" aria-label="Open the gift for a birthday fortune"><span class="secret-dot" aria-hidden="true"></span></button>
+      </div>
+      <div class="sky" aria-hidden="true"></div>
+
+      <p id="bubble" class="bubble" role="status"></p>
+
+      <div class="welcome-words">
+        <h1 id="welcomeTitle" class="welcome-title" tabindex="-1">
+          <span class="title-glow" aria-hidden="true"></span>
+          <svg class="crown" viewBox="0 0 100 80" aria-hidden="true"><path d="M20 70 12 30l20 14L48 12l18 28 20-16-6 42zM12 24a5 5 0 1 0 .1 0zM48 4a5 5 0 1 0 .1 0zM88 16a5 5 0 1 0 .1 0z"/></svg>
+          <img src="images/title.webp" width="1100" height="600" fetchpriority="high" alt="Happy Birthday, Mehu!">
+          <svg class="swoosh" viewBox="0 0 280 24" aria-hidden="true"><path d="M4 19Q140 -6 276 11 140 3 4 19z"/></svg>
+        </h1>
+        <p class="lead">A little surprise for you...
+          <svg class="outline-heart" viewBox="0 0 48 48" aria-hidden="true"><path d="M23 43C6 30 2 18 9 10c6-6 13-1 14 6C26 7 36 2 42 9c6 8-3 24-19 34z"/></svg></p>
+        <button id="startButton" class="button button-big" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 7.5H2.5V12H11zM13 7.5V12h8.5V7.5zM3.5 13.5V21a1 1 0 0 0 1 1H11v-8.5zM13 13.5V22h6.5a1 1 0 0 0 1-1v-7.5zM12 7C9 7 5.5 6.5 5.5 4 5.5 1 10 1 12 5.2 14 1 18.5 1 18.5 4c0 2.5-3.5 3-6.5 3z"/></svg>
+          Start Your Surprise
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+        <p id="friendship" class="friendship"></p>
+      </div>
+      <button id="downButton" class="glass down-button" type="button" aria-label="Go to the surprise">
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></button>
+    </section>
+
+    <!-- ============ PAGE 2: THE SURPRISE ============ -->
+    <section id="surprise" class="page surprise" aria-labelledby="surpriseTitle">
+      <div class="floor" aria-hidden="true"></div>
+      <div class="sky" aria-hidden="true"></div>
+      <h2 id="surpriseTitle" class="heading heading-small" tabindex="-1">Hey Mehu! There's something special waiting for you...</h2>
+
+      <!-- Gift box with an envelope hiding between its back and its front -->
+      <div id="giftStage" class="gift-stage" aria-hidden="true">
+        <img class="gift-layer gift-back" src="images/gift-back.webp" width="900" height="900" alt="">
+        <div class="envelope">
+          <img src="images/envelope-back.webp" width="940" height="627" alt="">
+          <div class="envelope-paper"><span>My Mehu,</span></div>
+          <img class="envelope-front" src="images/envelope-front.webp" width="940" height="627" alt="">
+          <img class="envelope-flap" src="images/envelope-flap.webp" width="940" height="627" alt="">
+          <img class="envelope-seal" src="images/envelope-seal.webp" width="940" height="627" alt="">
+        </div>
+        <img class="gift-layer gift-front" src="images/gift-front.webp" width="900" height="900" alt="">
+        <img class="gift-layer gift-lid" src="images/gift-lid.webp" width="900" height="900" alt="">
+      </div>
+      <button id="letterButton" class="button" type="button">Open Your Letter 💌</button>
+    </section>
+
+    <!-- The letter unfolds here. Its words are at the top of script.js -->
+    <section id="letter" class="page letter" aria-label="Your birthday letter">
+      <div class="sky" aria-hidden="true"></div>
+      <article class="paper" id="paper" tabindex="-1">
+        <img class="paper-roses top" src="images/roses.webp" width="700" height="385" alt="">
+        <div id="letterText" class="letter-text"></div>
+        <div class="paper-roses bottom" aria-hidden="true"></div>
+      </article>
+      <button id="skipButton" class="button button-white" type="button">Show the whole letter</button>
+
+      <!-- A bouquet appears when the letter has been read -->
+      <div id="afterLetter" class="after-letter" hidden>
+        <button id="bouquet" class="bouquet" type="button" aria-label="A bouquet for Mehu. Press for petals.">
+          <img src="images/bouquet.webp" width="760" height="842" alt="">
+        </button>
+        <button id="galleryButton" class="button" type="button">Touch Here 📸</button>
+      </div>
+    </section>
+
+    <!-- ============ PAGE 3: THE GALLERY ============ -->
+    <section id="gallery" class="page gallery" aria-labelledby="galleryTitle">
+      <div class="sky" aria-hidden="true"></div>
+      <h2 id="galleryTitle" class="heading" tabindex="-1">Happy Birthday My Princess </h2>
+    
+      <!-- The photo cards are made from the PHOTOS list at the top of script.js -->
+      <ul id="photoGrid" class="photo-grid"></ul>
+      <button id="giftsButton" class="button" type="button">Open your memory gifts 🎁</button>
+    </section>
+
+    <!-- ============ PAGE 4: MEMORY GIFTS ============ -->
+    <section id="gifts" class="page gifts" aria-labelledby="giftsTitle">
+      <div class="floor" aria-hidden="true"></div>
+      <div class="sky" aria-hidden="true"></div>
+      <h2 id="giftsTitle" class="heading" tabindex="-1">Memory Gifts for You</h2>
+      <p class="lead">Open them all to unlock the golden one.</p>
+      <!-- The boxes are made from the MEMORY_GIFTS list at the top of script.js -->
+      <ul id="giftGrid" class="gift-grid"></ul>
+      <p id="giftCount" class="gift-count" role="status"></p>
+      <button id="couponsButton" class="button" type="button">More surprises ✨</button>
+    </section>
+
+    <!-- ============ PAGE 5: SCRATCH CARDS ============ -->
+    <section id="coupons" class="page coupons" aria-labelledby="couponsTitle">
+      <div class="sky" aria-hidden="true"></div>
+      <h2 id="couponsTitle" class="heading" tabindex="-1">Scratch for a Surprise</h2>
+      <p class="lead">Rub the sparkly part with your finger or mouse. Each one is a promise from me to you.</p>
+      <!-- The cards are made from the COUPONS list at the top of script.js -->
+      <ul id="couponGrid" class="coupon-grid"></ul>
+      <button id="wishButton" class="button" type="button">Make a birthday wish 🎂</button>
+    </section>
+
+    <!-- ============ PAGE 6: THE BIRTHDAY WISH ============ -->
+    <section id="wish" class="page wish" aria-labelledby="wishTitle">
+      <div class="sky" aria-hidden="true"></div>
+      <div class="floor" aria-hidden="true"></div>
+      <p class="lead wish-message">Here's to more food dates, random plans, spontaneous adventures, endless laughter, and countless beautiful memories together!</p>
+
+      <div id="cakeStage" class="cake-stage">
+        <img class="balloon-still one" src="images/balloon-pink.webp" width="220" height="477" alt="">
+        <img class="balloon-still two" src="images/balloon-pearl.webp" width="220" height="477" alt="">
+        <img class="friend kitty" src="images/kitty.webp" width="396" height="728" alt="">
+        <img class="friend bunny" src="images/bunny.webp" width="380" height="771" alt="">
+        <div class="cake">
+          <img src="images/cake.webp" width="1100" height="1000" alt="A pink two-layer birthday cake with roses, hearts and a big bow, between a toy kitty and a toy bunny">
+          <!-- script.js adds five candles. Tap one to blow it out! -->
+          <div id="candles" class="candles" role="group" aria-label="Birthday candles"></div>
+          <img class="cake-front" src="images/cake-front.webp" width="1100" height="1000" alt="">
+        </div>
+      </div>
+
+      <h2 id="wishTitle" class="heading" tabindex="-1">Keep Smiling, Mehu! 💗</h2>
+      <button id="celebrateButton" class="button" type="button">Celebrate Again 🎉</button>
+      <p class="hint" id="candleHint" role="status">Make a wish, then tap the candles to blow them out.</p>
+    </section>
+
+  </main>
+
+  <!-- Large photo viewer -->
+  <dialog id="viewer" class="viewer" aria-label="Photo viewer">
+    <figure class="viewer-card">
+      <img id="viewerImage" src="data:," alt="">
+      <figcaption id="viewerCaption" aria-live="polite"></figcaption>
+    </figure>
+    <div class="viewer-buttons">
+      <button id="viewerBack" class="button button-white" type="button">Back</button>
+      <button id="viewerNext" class="button" type="button">Next</button>
+      <button id="viewerClose" class="button button-white" type="button">Close</button>
+    </div>
+  </dialog>
+
+  <!-- What is inside a memory gift -->
+  <dialog id="keepsake" class="viewer keepsake" aria-labelledby="keepsakeTitle">
+    <div class="keepsake-card">
+      <img class="keepsake-pin" src="images/heart.webp" width="200" height="202" alt="">
+      <img id="keepsakePhoto" class="keepsake-photo" src="data:," alt="">
+      <h3 id="keepsakeTitle"></h3>
+      <p id="keepsakeWords"></p>
+    </div>
+    <button id="keepsakeClose" class="button" type="button">Keep this memory 💗</button>
+  </dialog>
+
+  <!-- The golden gift: an award for Mehu -->
+  <dialog id="award" class="viewer keepsake" aria-labelledby="awardTitle">
+    <div class="award-card">
+      <img src="images/bow.webp" width="220" height="116" alt="">
+      <p>This certifies that</p>
+      <p class="award-name">Mehu</p>
+      <p>is officially the</p>
+      <h3 id="awardTitle"></h3>
+      <p id="awardWords"></p>
+      <p class="award-sign">With love, your flatmate &amp; friend</p>
+    </div>
+    <button id="awardClose" class="button" type="button">Accept the award 🏆</button>
+  </dialog>
+
+  <noscript><p class="noscript">Please turn on JavaScript to open this surprise 💗</p></noscript>
+  <script src="script.js"></script>
+</body>
+</html>
